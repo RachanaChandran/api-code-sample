@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "Codetentacles API Collection",
+    "_postman_id": "f7b9a0e8-0000-4000-8000-000000000000",
+    "description": "APIs for Admin and Seller (login, create seller, products).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/admin/login",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "admin",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Seller (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Seller Name",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "seller1@example.com",
+              "type": "text"
+            },
+            {
+              "key": "mobile_no",
+              "value": "1234567890",
+              "type": "text"
+            },
+            {
+              "key": "country",
+              "value": "India",
+              "type": "text"
+            },
+            {
+              "key": "state",
+              "value": "Karnataka",
+              "type": "text"
+            },
+            {
+              "key": "skills[]",
+              "value": "php",
+              "type": "text"
+            },
+            {
+              "key": "skills[]",
+              "value": "laravel",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/admin/sellers",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "admin",
+            "sellers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Sellers (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/admin/sellers",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "admin",
+            "sellers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Seller Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"seller1@example.com\",\n  \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/seller/login",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "seller",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add Product (Seller)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{seller_token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "product_name",
+              "value": "Mouse",
+              "type": "text"
+            },
+            {
+              "key": "product_description",
+              "value": "Test",
+              "type": "text"
+            },
+            {
+              "key": "brands[0][brand_name]",
+              "value": "Dell",
+              "type": "text"
+            },
+            {
+              "key": "brands[0][detail]",
+              "value": "Test",
+              "type": "text"
+            },
+            {
+              "key": "brands[0][price]",
+              "value": "1000",
+              "type": "text"
+            },
+            {
+              "key": "brands[0][image]",
+              "type": "file"
+            },
+            {
+              "key": "brands[1][brand_name]",
+              "value": "HP",
+              "type": "text"
+            },
+            {
+              "key": "brands[1][detail]",
+              "value": "Test",
+              "type": "text"
+            },
+            {
+              "key": "brands[1][price]",
+              "value": "2000",
+              "type": "text"
+            },
+            {
+              "key": "brands[1][image]",
+              "type": "file"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/seller/products",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "seller",
+            "products"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Products (Seller)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{seller_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/seller/products",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "seller",
+            "products"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Product (Seller)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{seller_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/seller/products/1",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "seller",
+            "products",
+            "1"
+          ]
+        }
+      }
+    }
+  ],
+  "event": []
+}
